@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>202612三皈五戒暨穢跡金剛傳法灌頂法會</title>
+<style>
+html,body{
+margin:0;padding:0;width:100%;height:100%;
+background:#000;overflow:hidden;
+}
+#title{
+  background:#000;
+  color:#fff;
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+  padding:12px;
+  font-family:"Microsoft JhengHei",sans-serif;
+  letter-spacing:2px;
+}
+#slide{
+width:100vw;height:100vh;
+object-fit:contain;background:#000;
+}
+#counter{
+position:fixed;right:10px;bottom:10px;
+color:white;background:rgba(0,0,0,.5);
+padding:6px 10px;border-radius:6px;
+font-family:sans-serif;
+}
+</style>
+</head>
+<body>
+<div id="title">
+  2026 三皈五戒暨穢跡金剛傳法灌頂法會
+</div>
+
+<img id="slide">
+<div id="counter"></div>
+<script>
+const images = [
+"https://lh3.googleusercontent.com/pw/AP1GczMLHqSBniq4UK16uMqOtqUUoxqsvAf5RdW-1yU0Wc6_IMLYdWtTWA-R6G5Ontw4oSLg2bOoggYjvgXHXvAYnN77788V-Jex5OrFm9p4aOkbvxgq2b4=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNWhNJ1_rJxWOHOUa2wedKlLQ-x68tk4XaGVjNJJGqr_E0xcpQv_cvE_zgVzZRxMhnBTNxjjuRauuwcmlsBNLm91vLsF7GMM7nCUtOtj8m1DByHyyU=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczO06WEoSo1Hmjmce2t-B1gGcexSXn8qxlkvkLQDoGDdo40i8kUpe7UudyoiznnzUpIqLq_YiABuw_USu-d6VkZQGV90D8itur8Zl7OEXMVAJv5zFgE=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNuTQziK_QnJM_47JS_wPDrq7xzgDQ6DxvAOcFeVRpRFkXFmpcfmR4QHt3kssBGMlEDA42JwRJ3PhhKDnKEhAi_k402QhO05oxfvuhcbAbnfa6jx3c=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMtfcaod3dd6C2mYLruwLZ_uNCg3t5F_adMpvydZHliO8lMHWRDZGm5f5dFcCxbhvs-gjwnWvX0wu58iCX62PMzciqfk4-Gth_lkOGWgrlKxtpc1ac=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMTHI-5cX-xQv6KP2ZBKOlvuf8nC-x7xV_vehqaoo9h3fG3gdOFqKnk2pmnpEaFy8LcLyx3Gab5P8iyDrogiiyO44JyMO_8LtYKLKNQPM6Cnz9DbKs=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczORvaLjTHKxrbgj1QZcNUQQWY5thhDy294F9sKd0zrfEUscSAZgISbzNgB0WptY0sCzvNCy5qdswgRhT2IkN6o0nGGTMprNxpJkkJjAHjeqj1bwvwM=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPVU_LBOmIrwHGyGafF2umtknsCKx2ECR7JsB7OrbfMQOvDDCKAS_Men8qjGnrrnED-jac5P9pW7cyiQYNumafx9BG6IDu4MQ8puqAQ3MbtTRnQiz8=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPZ8JygAgC86ul01QjPfmE5p9BoWe2Dgn3sBnPUmV9oQd2p9WPA4zLl2sjL_Ao-iuG8YIDMXNePUCEl9HLT8jRdad89UhdxblLksZ1c8rrY2s9kOk0=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNMvZxx2FlEeJiRPUIkVwJnVAW1LB53K5DeizTYDs_EZ0aK8hrBvV0Nf0xs2YoJDNpHxoUErTEE8-PMppPjp1-GBBrLdVyXEFJVAqTEsVx_4rwBqcM=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczO-rgw0InZIkcN41YZlm4pu6lydLsPLnqNIbp8r46n8f1KWGVEm4ca9qvjY5S6orGwl5IGiXFBhpbfkkYCAMGsHAz-zFRDu1XrisL2yQUr4_4CKAEA=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOLb2A0HbVBpfQPrR_96CpTfvd04mOcxLYMVm_glcoC6lmu3vlHzXMONKp13jZn1EQNOSABNOnmO3c8laapamdc07EbQMiRbzvsLfpTp2rb_aEAkK0=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNtqm1yOHwVq0xQ1aYJj4ze8pzJGerQgEno_2ezGZ7bZMDwLQg6m8MH53jqJU6MdS46GmlyhNKP-mQUCE-aVIMThPGdYDNJYMLb5R4KbRc81IDoGkY=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPC5Ere_ckzPitL0oAqVZvhueYpXrweA0VmJvAB-aHVoPdM6knBaAtc7bR1LmhNJ1XbpnyIzWfhQjTVwsgkexU1DPymyIbL7LAhVtvC3k8SupkNKsk=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOVMMJxIZNnj2s_5M2oG1RFnJ6dcUPTixonXTv_3gNQSL8FMUxNHKXEkeDgaXfC42jvbYfEQohO8W9gBZhgWyGfKzxdXLbQIAG9u-XeLC6NvVm0eOE=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczM5E_gRz5TvFkjzrVdW3HWSu86YA4u2CbVuJk9M8gTcv8FCeJgcDh_qxNvZs84eBxyR1wVVcwS9vbaladiTCT0RYRAWKKdzkyUdePD2F_-qSCJK6Q4=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNUrqPU9SOBLNMhiFv0VSsA3xc4GAEArBGDUDOQ49Yw4V-tVe0sjKA2-85RCt53CxpEnYExRYZeCWgJjc9ekfWov6rPBqG8O7mDGAh9id0LpJ_SA-g=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPHMQZm26HdOcm80BXmpRFB6afNIem-8VZHNSeatFnNRb0trgaKh9BkWgTh_qnl2vhLexAPV20ausZmLG6PaBR0y_zvvGK0xo0BcXlnb0wmguMJTYc=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczO3-QcXiw0n_WhS-0kGDOD1NXAgChVY4N-vj8C-lA-pk9tBp7ahNeHacKKd0xs18OKqyTsjZKfpfjKqaUxSubUdWn1oPAgKPvJKyXxJsJoJuyxNGw0=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMtKIQjHap-S1oGsmUNWkWa1FxAFOlLJTeJedhQ4KrMLzuvyoBqoDzGq8zoRfS0CedtB7vvBI1T5r5sy5hmlUx_NrMMx89zsKhTUU-k4CoGWgSkxSc=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPSqpH3NEntLTT1Q0M33q2fsiqURqPObo6xcBD_qurA-M1w9pwg7hGul8EkjyzNi-GNC_-T5GJ-wu9Eopu46JisSIzXwV8Igs9Oh8sdcA9pWqSExs0=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczONCOoVmEHhEevFadFEdh5kQMbc98-rFthk9YHvf8eJbZYo0Rb3K3c1EAKZLO2vGkOeNnBmJ9j8JzkVwU78aZCJrbNVU_vv7ES2RqOg7rGAm3XbZMI=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMEw-4d--8buXJeLUyZkP4FJij8LPa9tK_noAUV0PiHzJ-BPox_VOCE6FE3Z-a4tam0uOfCH53zqj83AxKegDHftSSUAl2c3sorthraO-jLnmoKqV8=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczN6swRqrOgBPLmOqaQih0nl3KzUmSp7NFH3jgRtuYDOdo-aMRZJcM1o9Ni8O-WWbfn3q-z1asDgYg9ZcZ3fXQe9UOfuoi5UTKdbFspVprhpVn0AQHE=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczN34jTVcZoSm7vQKXGbhHMmlyNW2jH7UbxOIzV1w1xWR_hJbnBcwO94dh5wmDAZgsvCGIs9IZXgIf4GVjH8d-5dDZUAOr946l8xyr2sMKg_qfjSw6o=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNQO89Brdb7TuPgvu43F5WHzIs8QSkHA_t2gi4ZOAxRLdY5upezeN1qHPDGLQ4QxtMZOAxmvK5jLyX5h3l4OBfl8e40KUWfbvFaPqgjTkaQYIGzNEE=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczP3grx8JB6_74tgx2glCSq-vZpSbgY0t0I79BNsE-gxwOmPFv4-O79dlV_Pu-qEP2NjBrPI8tddjBNva0kso4vq88lq4pbVoHM_k4ZsKqJSIZMFDzQ=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMzyXIJdJaEuEIsR56QqS3TShR-I9SzJPowjpjVfk8-wYm2xpkAt5mTiy33lo3v6ipWtLl3f3Z0ZN5Y85aoMXv67PQBh_GL5w3F4nTjjIgUjae2m6w=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOEvpoaQU8Vdbp1DzcgA-D59App4MaoReI94-Baj_QVMS89fc6LqQPqTewqIDQN74Hayf5Kq_atAGyamkLrFxGTR-JVCYwc-EzmomKoT4nxJu8gJmI=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczO6cKKiyGxkMbqOqllnBdSNHrV5Nk7cI9cnm1yI8LSMer54-EfLADWt5TwupE8NoSY6mGNXbS4PkTnwqJSt5_xW4-0ZlNhKoda_yfJhhIycW3uW_NI=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNYxxFOrua0lQiEVvxmD46opD8v7wZp1xykUKuM9XrOPbxuXrVc1AQXgpVTvhjVLCOaIIX9KZS3m3E7CDlczupcvDBEkKnGzzmV0Zpnrb0B2Vh8Pa4=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNt0HKH1fTnbtNnLbHEB7O1eV1i5bAaYZDYfnQHKBiyRuPCRMUkZUyZtIkvUKHkfQAJrJlx4wRGeItzoeKLjESED-EWNSSrht0wCuBQdy5ZTp40lkY=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPn14bnyRrkf-7JYb1pkxjZPzWHFFmukB5ZZcaoDmliy49kRH8-YIAUR9pQG9eAo-Nd9Ij8zo4pOdKYg80_BdSTYWweh5XmuX43BggKvQilkEuVUug=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczP8dCo0R6YR5WlaRVc-WE6HuaUnvkGNdivxpuasKaU4psDLnZ7GGILzmvzpyCWQUZHt5lQ1UMVaFMNteTZaQQ0FWqVXdGGxEnrJv9LybaKb__votFA=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOar9HIktGEVLrjfRg9aElYB3NC1UWCVlpkkawi8t0bWoG5YF2A_QM-EEUtOpZ8O363aydRvzpzcM_06gbY4eC_-PPcxQKQC3vtGih71hzzQW63U2I=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOQYanhOQwpfy8_t5jJKY9FdYoh2ND3umI3Vl-uKKOeIJm4kw0RrIxzz1FWjwCcHCROky9WLZLvE_iYmyLb8fIIV6tBEfl4a5WDpRqaQk3Nya7y384=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczO62YPe1qIAbKW3GAFGQhcsVH21gbHifDmyqXHHc0BCb4oUpNrXtt2imzYzpK7C_b4yf6gRoKiJfHWTaTSNTqv3YRvbejEWd1-pH69f6FLam-GjLCg=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczO--ZqoXgpxDp50aPw15s44klqhZ-EUCQluO2ELMT_YBk4QaxCap6OaEiNE2QZBTmJbswQ1y_oV4LJHbJ_hD3TBHxIevzNfkaRbb8H0VwYgHQyyRgU=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPzrrEeVyqpVhhLzlHDrv9m2NMC7gxqeuLIzSxFNjy3KTc9NRnYY7xefcd_ECdAR8RR39yySCB1shIruDT4oBWVb0yfapS_VqJlzGWlOu6LnnPBC3w=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPkLFbhWowQ505Wgaump1IFJszoQKVgudOt2FsPLf3nkqOtc19-Zb1-rHvNSYAA5prn7esnwl_nJJKlaPGUfN7tmpwD9qTOqKVnsm9JsrJ-5xEv8s0=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOVAKLPYRr5t8tUYG1M6XrF4A3P5muhKqXcbfpFzs4gWP-zK9H-eTf-9DTNNijKARhel6difi58RJ70XHfE1yHd0Gargy-F6QHkH9nkTM0zGT1cL_A=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMdrz8SqC1P4QgH0wel9kPeuprMmeFSo2bYfoX88_eXbRd2lAc9irK3uuKoy85Mpy1tiUjyec85cekcRoUQXqfnIBvyzTF8D8Sg-GPio5UvyE1Gpqk=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNAX7G4biLW5mHoeKJRiY3MI3JFcAkIvsm7cSlSmfUPmOfM1iP4sWLlknneXxeUHqy45PjRuAa7EWpCH3b8jpKFwnxTMXtkOTxkm3gAol0RlX1KZog=w1920-h1080",
+];
+
+let current = 0;
+const slide = document.getElementById('slide');
+const counter = document.getElementById('counter');
+
+function showImage(){
+  slide.src = images[current];
+  counter.textContent = (current+1) + " / " + images.length;
+}
+
+showImage();
+
+setInterval(() => {
+  current = (current + 1) % images.length;
+  showImage();
+}, 3000);
+
+document.addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+});
+</script>
+</body>
+</html>
