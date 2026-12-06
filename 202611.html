@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>202611藥師佛聖誕法會</title>
+<style>
+html,body{
+margin:0;padding:0;width:100%;height:100%;
+background:#000;overflow:hidden;
+}
+#title{
+  background:#000;
+  color:#fff;
+  text-align:center;
+  font-size:24px;
+  font-weight:bold;
+  padding:12px;
+  font-family:"Microsoft JhengHei",sans-serif;
+  letter-spacing:2px;
+}
+#slide{
+width:100vw;height:100vh;
+object-fit:contain;background:#000;
+}
+#counter{
+position:fixed;right:10px;bottom:10px;
+color:white;background:rgba(0,0,0,.5);
+padding:6px 10px;border-radius:6px;
+font-family:sans-serif;
+}
+</style>
+</head>
+<body>
+<div id="title">
+  2026 藥師佛聖誕法會
+</div>
+
+<img id="slide">
+<div id="counter"></div>
+<script>
+const images = [
+"https://lh3.googleusercontent.com/pw/AP1GczN2NgbbX0950oc6jlvAW3pce8WR9KQ6H_5_TEbpCXCGu3OsmuC6rHAIZrOHOoyOHpTEvnJQWpzW4hzOsj8ygc4M810kjipXIi2uEeNW4cH6ZlYjQrY=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPqo09R_Sg4wQ-u2NQ3Ox086xH-XHrPtZhHkNPbqudlEad1xq_Gi__yCYul4S_4XLAAgtErt5vIA-fNtl54zesWfJH7igI1Y8zbUOh74LbomAKGuIo=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczNgNxr_iV2KuInx9SCkj5B08pe4bzU_zrvUFOsKVnDI4MqX4CKoxEP7hOTzTiYkXcRA8EPA1CDnixDlC5zqPEldc8DOph3Zsp4D9SJ6H0VaPY-vySU=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMF7WQ-CGig_0L1UvWFPW1HEcYJy0IeC_iIkAdt1FC-oTGNIkMdSb5ktBp5DnZAtysQcwISbO0UXjys-3eC8cMcGk7zZbSPo16qhWpDo_lZV_6xbZc=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOlL2Z1XCi_tmdOuB771s1bVcLVzjWgSGqMa7_sotgyfbvv7_zqsT9zgmX8YxiM-_AIu6Vl-VucW4EUiG5Yl9yrkOy999P02tdPb1enOHxaVfa98Ug=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczPFclwcfba7DV0XdXKjMkp5ui-bw5aAoKqdiLXF_GE43NKXSUDVDOgyX_M55KPz2jJEKHc5USG0kaHJOg5rASoQ98feyJXuatwoUbCH8KfrA9ai9Aw=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczOqVudUgLDchmGQTnmlY0dMYPsrTno0qR5PiK0ndoCirEuQB4fvE2_e6QPgqovmGo5uGriAqGfkq5Pb26fqjxUo8sQ3IEy9BDulQf-9KHGHQ3d6mqs=w1920-h1080",
+"https://lh3.googleusercontent.com/pw/AP1GczMANIuaJIpUOW25rJvvxjABxI8Ax3HYoOkS0QjYkm01DmsD94kRw5fm68qya8WRkpjNVW2DOMdU-zxNJaqFXizTqpNW9Eq1BOOgcuxUnoaMldGCogU=w1920-h1080",
+];
+
+let current = 0;
+const slide = document.getElementById('slide');
+const counter = document.getElementById('counter');
+
+function showImage(){
+  slide.src = images[current];
+  counter.textContent = (current+1) + " / " + images.length;
+}
+
+showImage();
+
+setInterval(() => {
+  current = (current + 1) % images.length;
+  showImage();
+}, 3000);
+
+document.addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+});
+</script>
+</body>
+</html>
